@@ -719,11 +719,10 @@ template <bool Debug> class mutex_tt;
 template <bool Debug> class monitor_tt;
 template <bool Debug> class recursive_mutex_tt;
 
-#if DEBUG
-#   define LOCKDEBUG 1
-#else
-#   define LOCKDEBUG 0
-#endif
+// Darling: force LOCKDEBUG off. Shipping macOS libobjc has no lock-order
+// assertions; the debug check fatally aborts on PropertyLocks/CppObjectLocks
+// which are legitimately unordered (breaks codex objc init under Darling).
+#define LOCKDEBUG 0
 
 using spinlock_t = mutex_tt<LOCKDEBUG>;
 using mutex_t = mutex_tt<LOCKDEBUG>;
